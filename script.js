@@ -335,6 +335,11 @@ function mergeUser(left, right, callback, limit = 10) {
       return;
     }
 
+    // Make sure to tear down previous video/audio
+    for (const child of choicesDiv.children) {
+      destroyMediaContainer(child);
+    }
+
     // Show 2 options to user
     choicesDiv.innerHTML = '';
 
